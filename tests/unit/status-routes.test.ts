@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GET as ping } from '../../src/routes/api/status/ping/+server';
-import { POST as check, websiteProbeFrom } from '../../src/routes/api/cron/status-check/+server';
+import { POST as check } from '../../src/routes/api/cron/status-check/+server';
+import { websiteProbeFrom } from '../../src/lib/status/probe';
 import { createSqliteD1 } from '../helpers/sqlite-d1';
 
 const call = async (

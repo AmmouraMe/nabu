@@ -1,0 +1,26 @@
+import { error, json } from '@sveltejs/kit';
+import { bearerToken, secretsEqual } from '$lib/server/secret-compare';
+import { recordStatus } from '$lib/server/status';
+import { websiteProbeFrom } from '$lib/status/probe';
+import type { RequestHandler } from './$types';
+
+/**
+ * One round of the public status page's checks, every minute. Called by the cron Worker with
+ * `Authorization: Bearer <CRON_SECRET>`. Its absence is itself a signal: /status says "Status
+ * checks are delayed" when the newest round is more than five minutes old.
+ */
+export const POST: RequestHandler = async ({ request, platform, url }) => {
+	const secret = platform?.env?.CRON_SECRET;
+	if (!secret) throw error(503, 'CRON_SECRET not configured');
+	const token = bearerToken(request.headers.get('authorization'));
+	if (!(await secretsEqual(token, secret))) throw error(401, 'Unauthorized');
+	const db = platform?.env?.DB;
+	if (!db) throw error(503, 'Database not available');
+
+	const result = await recordStatus(db, { website: websiteProbeFrom(url.searchParams) });
+	return json({
+		components: Object.fromEntries(
+			Object.entries(result.components).map(([id, c]) => [id, c.status])
+		)
+	});
+};

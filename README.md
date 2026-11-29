@@ -113,6 +113,9 @@ npm run dev
 Full setup instructions (migrations, KV, OAuth, deployment): see
 [docs/SETUP.md](docs/SETUP.md).
 
+The public status page (`/status`, `/api/status`) is described in
+[docs/STATUS_PAGE.md](docs/STATUS_PAGE.md).
+
 ---
 
 ## 🤝 Contribution Workflow

@@ -9,7 +9,8 @@
 		{ path: '/admin/auth-keys', label: 'Auth Keys', icon: 'key' },
 		{ path: '/admin/ai-keys', label: 'AI Keys', icon: 'sparkles' },
 		{ path: '/admin/core-principle-questions', label: 'Core Principles Questions', icon: 'list' },
-		{ path: '/admin/cms', label: 'CMS', icon: 'document' }
+		{ path: '/admin/cms', label: 'CMS', icon: 'document' },
+		{ path: '/admin/status', label: 'Status page', icon: 'list' }
 	];
 
 	let sidebarOpen = false;

@@ -19,7 +19,8 @@ workers_dev = false
 
 # Monday 09:00 UTC — the cadence the dead Pages block was aiming for.
 [triggers]
-crons = ["0 9 * * 1"]
+# Every minute: the public status page's check (src/routes/api/cron/status-check).
+crons = ["0 9 * * 1", "* * * * *"]
 
 [vars]
 # Nabu's cron endpoint. Points at the custom domain rather than nabu-a7i.pages.dev
